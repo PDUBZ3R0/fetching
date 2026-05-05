@@ -267,7 +267,7 @@ export function get(path, options={}){
 			let mimetype = mime(rh);
 
 			resolve(await bodytype(mimetype, rb, {
-				ok: statusCode < 200,
+				ok: statusCode < 400,
 				status: statusCode,
 				headers: rh,
 				cookies: Cookie.parse(rh)
@@ -302,7 +302,7 @@ export function post(path, options={}){
 			let mimetype = mime(rh);
 
 			resolve(await bodytype(mimetype, rb, {
-				ok: statusCode < 200,
+				ok: statusCode < 400,
 				status: statusCode,
 				headers: rh,
 				cookies: Cookie.parse(rh)
